@@ -19,7 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(
-            fn(Request $request) => $request->is('api/*') || $request->expectsJson(),
-        );
+        $exceptions->render(function (\Throwable $e, Request $request) {
+            if ($request->is('api/*') && !app()->environment('local')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Une erreur interne est survenue.',
+                ], 500);
+            }
+
+            return null;
+        });
     })->create();

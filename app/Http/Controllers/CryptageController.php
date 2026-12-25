@@ -16,7 +16,7 @@ class CryptageController extends Controller
     public function crypter(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'texte' => ['required', 'string', 'max:100000'],
+            'texte' => ['required', 'string', 'max:51200'],
         ]);
 
         try {
@@ -39,7 +39,7 @@ class CryptageController extends Controller
     public function decrypter(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'crypte' => ['required', 'string', 'max:150000'],
+            'crypte' => ['required', 'string', 'max:51200'],
         ]);
 
         try {

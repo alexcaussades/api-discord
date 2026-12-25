@@ -141,8 +141,9 @@ Route::prefix('wow')->group(function () {
 });
 
 
-
-Route::prefix('cryptage')->group(function () {
-    Route::post('/crypter', [CryptageController::class, 'crypter']);
-    Route::post('/decrypter', [CryptageController::class, 'decrypter']);
-});
+Route::prefix('cryptage')
+    ->middleware('throttle:cryptage')
+    ->group(function () {
+        Route::post('/crypter', [CryptageController::class, 'crypter']);
+        Route::post('/decrypter', [CryptageController::class, 'decrypter']);
+    });
