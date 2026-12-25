@@ -19,9 +19,7 @@ class HomeController extends Controller
             'documentation' => 'https://alexcaussades.freeboxos.fr/api_perso/endepoint',
             'repository' => 'https://github.com/alexcaussades/api-discord',
             'resources' => [
-                'farmlands' => '(deprecated)',
                 'tasks' => '/api/farmlands/tasks',
-                'farming_simulator_server' => '(deprecated)',
                 'ivao' => '/api/ivao',
             ],
         ]);
