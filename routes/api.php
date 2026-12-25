@@ -124,3 +124,17 @@ Route::prefix('ivao')->group(function () {
     ]);
 
 });
+
+Route::prefix('wow')->group(function () {
+
+    Route::get('/', [
+        \App\Http\Controllers\WowController::class,
+        'index'
+    ]);
+
+    Route::get('/{zone}/{items}', [
+        \App\Http\Controllers\WowController::class,
+        'show'
+    ]);
+
+});
