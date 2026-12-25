@@ -9,10 +9,6 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 
-Schedule::command('app:updatin-serveur-f-s25')
-    ->hourly()
-    ->withoutOverlapping();
-
 Schedule::command('app:sauvegarder-base')
     ->dailyAt('02:00')
     ->withoutOverlapping();

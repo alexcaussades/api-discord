@@ -32,6 +32,10 @@ class UserDiscordIdController extends Controller
             'username' => 'alex',
             'discordId' => '439378290344460301'
         ],
+        "1122915547256995861" => [
+            'username' => 'Juju',
+            'discordId' => '1122915547256995861'
+        ]
         // Ajoutez d'autres utilisateurs ici
     ];
 
