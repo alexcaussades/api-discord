@@ -101,7 +101,6 @@ Route::prefix('farmlands')->name('farmlands.')->group(function () {
 //     ]);
 // });
 
-
 Route::prefix('ivao')->group(function () {
 
     Route::get('/', [
@@ -139,7 +138,6 @@ Route::prefix('wow')->group(function () {
     ]);
 
 });
-
 
 Route::prefix('cryptage')
     ->middleware('throttle:cryptage')
