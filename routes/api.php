@@ -3,6 +3,7 @@
 // use App\Http\Controllers\Api\FarmlandController;
 use App\Http\Controllers\Api\TaskServeurController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CryptageController;
 
 Route::prefix('farmlands')->name('farmlands.')->group(function () {
 
@@ -137,4 +138,11 @@ Route::prefix('wow')->group(function () {
         'show'
     ]);
 
+});
+
+
+
+Route::prefix('cryptage')->group(function () {
+    Route::post('/crypter', [CryptageController::class, 'crypter']);
+    Route::post('/decrypter', [CryptageController::class, 'decrypter']);
 });
